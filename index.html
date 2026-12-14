@@ -51,7 +51,7 @@ b,strong{color:var(--ink);font-weight:700}
 .shot img{display:block;width:114%;height:auto;margin:-2% 0 0 -7%}
 .shot figcaption{font-size:var(--fs-label);color:var(--muted);padding:12px 18px;border-top:1px solid var(--line)}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:2px;margin-right:8px}
-.qr svg,.qr-demo svg{display:block;width:100%;height:auto}
+.qr svg,.qr-demo svg,.qr-claude svg{display:block;width:100%;height:auto}
 .url{font-family:var(--sans);font-weight:700;font-size:var(--fs-sub);color:var(--ink);word-break:break-all}
 
 /* ───────── 발표 모드 ───────── */
@@ -228,13 +228,21 @@ body.scroll .mark svg{width:24px;height:24px}
   <span class="label">실습 준비</span>
   <h2>지금 바로 시작합니다.</h2>
   <div class="row stack-m" style="gap:64px;align-items:center;flex:1">
-    <div style="flex:none;width:340px" class="hide-m">
-      <div class="card qr" id="qr1" style="padding:22px"></div>
-      <p class="url" style="margin-top:16px;font-size:24px;text-align:center" data-url></p>
+    <div style="flex:none;display:flex;gap:24px" class="hide-m">
+      <div style="width:250px">
+        <div class="card qr" id="qr1" style="padding:18px"></div>
+        <p style="margin-top:12px;font-size:var(--fs-small);text-align:center"><b>① 이 자료</b></p>
+        <p class="url" style="font-size:18px;text-align:center" data-url></p>
+      </div>
+      <div style="width:250px">
+        <div class="card qr-claude" style="padding:18px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25"><path stroke="#1c1917" d="M0 0.5h7m1 0h1m1 0h2m1 0h4m1 0h7m-25 1h1m5 0h1m1 0h2m1 0h2m1 0h3m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h1m1 0h2m1 0h2m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h1m1 0h2m1 0h1m-15 1h2m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h5m-25 1h1m2 0h2m2 0h4m5 0h3m5 0h1m-23 1h1m1 0h1m1 0h1m1 0h2m2 0h2m2 0h2m1 0h1m2 0h3m-25 1h1m4 0h1m1 0h1m1 0h1m2 0h1m3 0h2m1 0h1m3 0h1m-22 1h3m1 0h1m1 0h3m4 0h4m2 0h1m1 0h2m-24 1h1m2 0h2m3 0h1m2 0h2m3 0h2m2 0h1m2 0h1m-25 1h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m3 0h2m2 0h3m-24 1h1m2 0h2m1 0h1m3 0h2m2 0h2m3 0h1m2 0h1m-24 1h1m2 0h1m2 0h1m4 0h1m1 0h2m1 0h6m-14 1h3m2 0h1m1 0h2m3 0h2m1 0h2m-25 1h7m1 0h1m6 0h2m1 0h1m1 0h2m1 0h2m-25 1h1m5 0h1m2 0h1m2 0h3m1 0h1m3 0h2m1 0h2m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h6m2 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m3 0h4m-23 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h3m2 0h1m3 0h1m-25 1h1m5 0h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m-24 1h7m4 0h1m2 0h6m3 0h2"/></svg></div>
+        <p style="margin-top:12px;font-size:var(--fs-small);text-align:center"><b>② Claude 실습</b></p>
+        <p class="url" style="font-size:18px;text-align:center">claude.ai</p>
+      </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:26px">
-      <div class="steps"><span class="n">1</span>QR 또는 주소로 이 자료 열기</div>
-      <div class="steps"><span class="n">2</span>claude.ai 접속 · 로그인</div>
+      <div class="steps"><span class="n">1</span>QR ①로 이 자료 열기</div>
+      <div class="steps"><span class="n">2</span>QR ②로 <a href="https://claude.ai/" target="_blank" rel="noopener" style="color:inherit">claude.ai</a> 접속 · 로그인</div>
       <div class="steps"><span class="n">3</span>다음 장의 프롬프트 복사</div>
       <div class="steps"><span class="n">4</span>Claude 대화창에 붙여넣기 → 보내기</div>
       <p class="muted" style="font-size:var(--fs-small)">노트북 권장 · 휴대폰은 Claude 앱 사용</p>
