@@ -447,7 +447,9 @@ let cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(
 const isDeck = () => document.body.classList.contains("deck");
 
 function setMode(){
-  const deck = innerWidth >= 900 && innerWidth / innerHeight >= 1.15;
+  // 가로 화면이면 발표 모드. 배율이 큰 노트북·프로젝터(가로 900px 미만)와 전체 화면도 발표 모드로 본다.
+  const wide = innerWidth / innerHeight >= 1.15;
+  const deck = !!document.fullscreenElement || (wide && (innerWidth >= 900 || (innerWidth >= 640 && innerHeight >= 460)));
   document.body.classList.toggle("deck", deck);
   document.body.classList.toggle("scroll", !deck);
   if (deck) { fit(); go(cur, true); } else { stage.style.transform = ""; }
@@ -463,14 +465,56 @@ const practiceIdx = slides.findIndex(s => s.id === "practice");
 document.getElementById("jump").addEventListener("click", e => { e.stopPropagation(); go(practiceIdx); });
 if (location.hash === "#practice") cur = practiceIdx;
 
-addEventListener("keydown", e => {
-  if (!isDeck()) return;
-  if (["ArrowRight","PageDown"," ","Enter"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
-  else if (["ArrowLeft","PageUp","Backspace"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
-  else if (e.key === "Home") go(0);
-  else if (e.key === "End") go(slides.length - 1);
-  else if (e.key === "f" || e.key === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-});
+/* 키보드·무선 프레젠터 조작
+   프레젠터 기종마다 보내는 키가 달라서(PageDown/PageUp, 방향키 4개, 스페이스, B·마침표, F5·Esc) 모두 받는다. */
+const NEXT_KEYS = ["ArrowRight","ArrowDown","PageDown"," ","Spacebar","Enter","n","N","MediaTrackNext"];
+const PREV_KEYS = ["ArrowLeft","ArrowUp","PageUp","Backspace","p","P","MediaTrackPrevious"];
+const NEXT_CODES = [34, 39, 40, 32, 13], PREV_CODES = [33, 37, 38, 8];
+const blank = document.createElement("div");
+blank.style.cssText = "position:fixed;inset:0;background:#000;z-index:50;display:none;cursor:none";
+document.body.appendChild(blank);
+blank.addEventListener("click", () => blank.style.display = "none");
+function toggleFull(){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+function scrollStep(dir){
+  // 스크롤 모드에서는 다음/이전 장의 맨 위로 이동
+  const y = scrollY + 2;
+  const tops = slides.map(s => s.getBoundingClientRect().top + scrollY);
+  let i = dir > 0 ? tops.findIndex(t => t > y + 8) : tops.map((t, k) => [t, k]).filter(([t]) => t < y - 8).map(([, k]) => k).pop();
+  if (i == null || i < 0) i = dir > 0 ? slides.length - 1 : 0;
+  slides[i].scrollIntoView({ block: "start" });
+}
+document.addEventListener("keydown", e => {
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key, c = e.keyCode;
+  // 화면 가리기(프레젠터의 '화면 끄기' 버튼은 B 또는 마침표를 보냄)
+  if (k === "b" || k === "B" || k === "." || k === "w" || k === "W" || c === 190) {
+    e.preventDefault(); blank.style.display = blank.style.display === "none" ? "block" : "none"; return;
+  }
+  if (blank.style.display !== "none" && (k === "Escape" || NEXT_KEYS.includes(k) || PREV_KEYS.includes(k))) {
+    e.preventDefault(); blank.style.display = "none"; return;
+  }
+  // 프레젠터의 '슬라이드쇼 시작' 버튼(F5, Shift+F5)은 새로 고침 대신 전체 화면
+  if (k === "F5") { e.preventDefault(); toggleFull(); return; }
+  if (k === "f" || k === "F") { toggleFull(); return; }
+  const next = NEXT_KEYS.includes(k) || (k === "Unidentified" && NEXT_CODES.includes(c));
+  const prev = PREV_KEYS.includes(k) || (k === "Unidentified" && PREV_CODES.includes(c));
+  if (!next && !prev && k !== "Home" && k !== "End") return;
+  e.preventDefault();
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  if (!isDeck()) {
+    if (k === "Home") scrollTo(0, 0); else if (k === "End") slides[slides.length - 1].scrollIntoView();
+    else scrollStep(next ? 1 : -1);
+    return;
+  }
+  if (k === "Home") go(0);
+  else if (k === "End") go(slides.length - 1);
+  else go(cur + (next ? 1 : -1));
+}, true);
+document.addEventListener("fullscreenchange", setMode);
+// 버튼·링크를 누른 뒤에도 초점이 남지 않게 해서 프레젠터 키가 항상 슬라이드로 가게 함
+document.addEventListener("click", e => { const b = e.target.closest("a,button"); if (b) setTimeout(() => b.blur(), 0); });
 stage.addEventListener("click", e => {
   if (!isDeck() || e.target.closest("a,button,pre,.prompt,input,textarea")) return;
   if (getSelection().toString()) return;
