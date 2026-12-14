@@ -51,7 +51,7 @@ b,strong{color:var(--ink);font-weight:700}
 .shot img{display:block;width:114%;height:auto;margin:-2% 0 0 -7%}
 .shot figcaption{font-size:var(--fs-label);color:var(--muted);padding:12px 18px;border-top:1px solid var(--line)}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:2px;margin-right:8px}
-.qr svg{display:block;width:100%;height:auto}
+.qr svg,.qr-demo svg{display:block;width:100%;height:auto}
 .url{font-family:var(--sans);font-weight:700;font-size:var(--fs-sub);color:var(--ink);word-break:break-all}
 
 /* ───────── 발표 모드 ───────── */
@@ -263,9 +263,13 @@ body.scroll .mark svg{width:24px;height:24px}
         <div class="bubble me">"그림 그리는 게 좋고, 친구 고민 들어 주는 것도 좋아요."</div>
         <div class="bubble">어울리는 유형 2개와 이유<br>탐색해 볼 직업 3개<br>선생님과 이야기해 볼 질문 2개</div>
       </div>
-      <div class="row">
-        <a class="btn" id="demo-link" target="_blank" rel="noopener">시연 앱 열기</a>
-        <button class="btn ghost" data-copy="p-demo">시연 프롬프트 복사</button>
+      <div class="row" style="gap:28px;align-items:center">
+        <div class="card qr-demo hide-m" style="flex:none;width:180px;padding:14px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path stroke="#1c1917" d="M0 0.5h7m2 0h1m5 0h1m2 0h1m3 0h1m3 0h7m-33 1h1m5 0h1m1 0h2m3 0h2m1 0h2m3 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m8 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m11 0h1m1 0h1m-25 1h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m2 0h4m2 0h3m-29 1h2m3 0h1m1 0h2m3 0h2m1 0h2m1 0h3m4 0h3m-31 1h3m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m1 0h2m-32 1h1m1 0h2m4 0h1m5 0h3m2 0h1m7 0h5m-28 1h3m1 0h1m1 0h1m2 0h9m1 0h2m1 0h1m4 0h2m-33 1h3m2 0h1m1 0h2m2 0h1m1 0h2m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m1 0h2m-33 1h2m3 0h3m1 0h2m2 0h2m2 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m-30 1h1m2 0h1m3 0h1m1 0h1m1 0h3m2 0h2m2 0h1m1 0h2m3 0h2m1 0h1m-33 1h1m3 0h1m1 0h1m1 0h3m2 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h4m1 0h1m-33 1h1m2 0h1m3 0h9m1 0h4m2 0h1m2 0h1m2 0h4m-33 1h7m2 0h2m1 0h2m1 0h1m3 0h1m1 0h3m1 0h3m1 0h2m1 0h1m-31 1h1m6 0h2m2 0h6m5 0h1m3 0h4m-28 1h5m4 0h2m1 0h1m4 0h2m2 0h1m2 0h2m2 0h1m-33 1h1m1 0h1m2 0h1m1 0h4m2 0h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m-31 1h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m2 0h3m1 0h1m-32 1h1m1 0h1m1 0h1m2 0h1m1 0h2m11 0h1m1 0h4m2 0h2m-32 1h5m1 0h2m3 0h1m3 0h2m2 0h2m2 0h6m2 0h2m-25 1h1m1 0h4m1 0h1m2 0h3m3 0h1m3 0h1m1 0h3m-33 1h7m3 0h3m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m2 0h3m1 0h1m5 0h1m2 0h3m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h2m1 0h2m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m4 0h2m1 0h2m1 0h6m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h1m1 0h2m1 0h2m2 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m3 0h1m3 0h3m3 0h1m1 0h2m2 0h3m1 0h1m-31 1h7m1 0h3m5 0h2m5 0h5m1 0h1m1 0h1"/></svg></div>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <p class="muted hide-m" style="font-size:var(--fs-small);line-height:1.5">휴대폰으로 찍으면<br>AI 진로 대화 도우미가 열립니다.</p>
+          <a class="btn" id="demo-link" target="_blank" rel="noopener">시연 앱 열기</a>
+          <button class="btn ghost" data-copy="p-demo">시연 프롬프트 복사</button>
+        </div>
       </div>
     </div>
     <pre class="prompt" id="p-demo" style="font-size:calc(var(--fs-code) * .82)"></pre>
